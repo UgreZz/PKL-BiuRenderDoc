@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>BiuRenderDoc</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body class="bg-slate-950 min-h-screen flex items-center justify-center text-white">
+
+<div class="w-full max-w-md bg-slate-900 rounded-xl shadow-lg p-6">
+
+    <h1 class="text-2xl font-bold text-center">
+        BiuRenderDoc
+    </h1>
+    <p class="text-center text-slate-400 mb-4">
+        PDF → Image (No Imagick)
+    </p>
+
+    <input
+        type="file"
+        id="pdfFile"
+        accept="application/pdf"
+        class="w-full text-sm text-slate-300
+               file:mr-4 file:py-2 file:px-4
+               file:rounded-lg file:border-0
+               file:bg-indigo-600 file:text-white
+               hover:file:bg-indigo-700
+               cursor-pointer"
+    >
+
+    <button
+        onclick="convertPDF()"
+        class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700
+               py-2 rounded-lg font-semibold transition"
+    >
+        Convert PDF
+    </button>
+
+    <div id="loading" class="hidden text-center mt-4 text-slate-400">
+        ⏳ Rendering PDF...
+    </div>
+
+    <div id="result" class="mt-6 space-y-4"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
